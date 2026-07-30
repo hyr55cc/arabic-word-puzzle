@@ -8,6 +8,7 @@ import '../../core/constants/app_constants.dart';
 import '../../core/router/app_router.dart';
 import '../../core/theme/app_colors.dart';
 import '../providers/app_providers.dart';
+import '../../core/utils/color_compat.dart';
 
 /// شاشة البداية: شعار متحرك وتحميل مسبق للمراحل ثم انتقال سريع.
 class SplashScreen extends ConsumerStatefulWidget {

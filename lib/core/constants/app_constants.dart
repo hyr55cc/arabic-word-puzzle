@@ -1,6 +1,6 @@
 /// ثوابت عامة للتطبيق.
 abstract final class AppConstants {
-  static const String appNameAr = 'لعبة الحروف';
+  static const String appNameAr = 'لعبة حروف بسمة';
   static const String appTaglineAr = 'اربط الحروف واكتشف الكلمات';
 
   static const int totalLevels = 100;

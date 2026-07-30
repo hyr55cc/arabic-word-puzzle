@@ -18,6 +18,7 @@ import '../widgets/hint_bar.dart';
 import '../widgets/letter_wheel.dart';
 import '../widgets/stars_row.dart';
 import '../widgets/word_grid.dart';
+import '../../core/utils/color_compat.dart';
 
 /// شاشة اللعب.
 class GameScreen extends ConsumerStatefulWidget {
@@ -174,8 +175,8 @@ class _GameViewState extends ConsumerState<_GameView>
                     )
                   : Column(
                       children: <Widget>[
-                        Expanded(flex: 5, child: _buildBoard(state)),
-                        Expanded(flex: 6, child: _buildWheelArea(state)),
+                        Expanded(flex: 4, child: _buildBoard(state)),
+                        Expanded(flex: 7, child: _buildWheelArea(state)),
                       ],
                     ),
             ),

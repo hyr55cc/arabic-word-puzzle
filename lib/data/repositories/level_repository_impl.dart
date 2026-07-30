@@ -13,7 +13,10 @@ class LevelRepositoryImpl implements LevelRepository {
 
   @override
   Future<List<Level>> loadLevels() async {
-    return _levelsCache ??= await _dataSource.loadLevels();
+    // مهم: ننسخ إلى List<Level> صريحة. لو أعدنا List<LevelModel> مباشرةً
+    // لبقي نوعها الفعلي وقت التشغيل List<LevelModel>، فتفشل عمليات مثل
+    // firstWhere(orElse: () => Level(...)) على الويب بخطأ نوع.
+    return _levelsCache ??= List<Level>.of(await _dataSource.loadLevels());
   }
 
   @override

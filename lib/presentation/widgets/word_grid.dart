@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../providers/game_controller.dart';
+import '../../core/utils/color_compat.dart';
 
 /// شبكة الكلمات المطلوبة: صناديق حروف تنكشف بحركة جميلة عند إيجاد الكلمة.
 class WordGrid extends StatelessWidget {

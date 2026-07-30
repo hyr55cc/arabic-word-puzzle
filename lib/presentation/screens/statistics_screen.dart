@@ -7,6 +7,7 @@ import '../../core/utils/arabic_utils.dart';
 import '../../domain/entities/game_stats.dart';
 import '../providers/app_providers.dart';
 import '../widgets/glass_card.dart';
+import '../../core/utils/color_compat.dart';
 
 /// شاشة الإحصائيات.
 class StatisticsScreen extends ConsumerWidget {

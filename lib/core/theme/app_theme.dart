@@ -1,3 +1,6 @@
+// cupertino مطلوب صراحةً: الإصدارات الحديثة من Flutter لم تعد تُصدِّر
+// CupertinoPageTransitionsBuilder عبر material.dart.
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 import 'app_colors.dart';

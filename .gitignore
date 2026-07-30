@@ -33,3 +33,16 @@ ios/Runner/GoogleService-Info.plist
 
 # Coverage
 coverage/
+
+# ملف أسرار مؤقت — يحتوي المفتاح، لا يُرفع أبدًا
+GITHUB-SECRETS.txt
+
+# مجلدات بناء مؤقتة
+/build/
+.dart_tool/
+.idea/
+*.iml
+
+# سجلات مؤقتة
+android/.kotlin/
+*.log

@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 
 import '../../core/theme/app_colors.dart';
+import '../../core/utils/color_compat.dart';
 
 /// قصاصات احتفالية أصلية مرسومة يدويًا (بدون مكتبات خارجية).
 class ConfettiOverlay extends StatefulWidget {

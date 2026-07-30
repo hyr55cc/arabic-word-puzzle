@@ -10,6 +10,7 @@ import '../../domain/entities/game_stats.dart';
 import '../providers/app_providers.dart';
 import '../widgets/bouncy_button.dart';
 import '../widgets/glass_card.dart';
+import '../../core/utils/color_compat.dart';
 
 /// الشاشة الرئيسية.
 class HomeScreen extends ConsumerWidget {

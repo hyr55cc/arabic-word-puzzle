@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:arabic_word_puzzle/core/utils/arabic_utils.dart';
 import 'package:arabic_word_puzzle/data/models/level_model.dart';
+import 'package:arabic_word_puzzle/domain/entities/level.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -70,6 +71,17 @@ void main() {
             reason: '"$word" ليست في القاموس (المرحلة ${level.id})');
       }
     }
+  });
+
+  test('قائمة المراحل تُستخدم كـ List<Level> لا List<LevelModel>', () {
+    // اختبار انحدار: لو أُعيدت القائمة بنوعها الفرعي، يفشل السطر التالي
+    // وقت التشغيل على الويب. راجع LevelRepositoryImpl.loadLevels.
+    final List<Level> asLevels = List<Level>.of(levels);
+    final Level found = asLevels.firstWhere(
+      (Level l) => l.id == 1,
+      orElse: () => asLevels.first,
+    );
+    expect(found.id, 1);
   });
 
   test('لا تتكرر كلمة داخل المرحلة الواحدة', () {

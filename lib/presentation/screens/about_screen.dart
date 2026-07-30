@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/constants/app_constants.dart';
 import '../../core/theme/app_colors.dart';
 import '../widgets/glass_card.dart';
+import '../../core/utils/color_compat.dart';
 
 /// شاشة "حول اللعبة".
 class AboutScreen extends StatelessWidget {

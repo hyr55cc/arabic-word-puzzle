@@ -10,6 +10,7 @@ import '../../domain/entities/level_progress.dart';
 import '../providers/app_providers.dart';
 import '../widgets/bouncy_button.dart';
 import '../widgets/stars_row.dart';
+import '../../core/utils/color_compat.dart';
 
 /// شاشة اختيار المراحل: كل المراحل مفتوحة دائمًا.
 class LevelSelectScreen extends ConsumerWidget {

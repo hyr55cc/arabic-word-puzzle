@@ -1,10 +1,14 @@
-import 'dart:ui';
-
 import 'package:flutter/material.dart';
 
 import '../../core/theme/app_colors.dart';
+import '../../core/utils/color_compat.dart';
 
-/// بطاقة زجاجية (Glassmorphism) بحواف دائرية وضبابية خلفية.
+/// بطاقة شبه شفافة بحواف دائرية.
+///
+/// ملاحظة أداء: كانت تستخدم BackdropFilter (ضبابية خلفية)، وهي من أغلى
+/// العمليات الرسومية على الأجهزة المحمولة — خصوصًا عند وجود عدة بطاقات
+/// في الشاشة الواحدة. استُبدلت بطبقة لون شبه شفافة تعطي إحساسًا مشابهًا
+/// بتكلفة شبه معدومة.
 class GlassCard extends StatelessWidget {
   const GlassCard({
     required this.child,
@@ -22,23 +26,17 @@ class GlassCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
-    final Widget card = ClipRRect(
-      borderRadius: BorderRadius.circular(borderRadius),
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
-        child: Container(
-          padding: padding,
-          decoration: BoxDecoration(
-            color: isDark ? AppColors.glassDark : AppColors.glassLight,
-            borderRadius: BorderRadius.circular(borderRadius),
-            border: Border.all(
-              color: Colors.white.withValues(alpha: isDark ? 0.15 : 0.6),
-              width: 1.2,
-            ),
-          ),
-          child: child,
+    final Widget card = Container(
+      padding: padding,
+      decoration: BoxDecoration(
+        color: isDark ? AppColors.glassDark : AppColors.glassLight,
+        borderRadius: BorderRadius.circular(borderRadius),
+        border: Border.all(
+          color: Colors.white.withValues(alpha: isDark ? 0.15 : 0.6),
+          width: 1.2,
         ),
       ),
+      child: child,
     );
     if (onTap == null) return card;
     return GestureDetector(onTap: onTap, child: card);

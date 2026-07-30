@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/theme/app_colors.dart';
 import '../../domain/entities/level.dart';
 import '../providers/game_controller.dart';
+import '../../core/utils/color_compat.dart';
 
 /// عجلة الحروف: يسحب اللاعب إصبعه بين الحروف لتكوين كلمة،
 /// مع خط اتصال متدرج متوهج وحروف تتوهج عند التحديد.
@@ -24,7 +25,7 @@ class _LetterWheelState extends ConsumerState<LetterWheel> {
 
   List<Offset> _centers(Size size, int count) {
     final Offset center = Offset(size.width / 2, size.height / 2);
-    final double radius = size.shortestSide / 2 * 0.72;
+    final double radius = size.shortestSide / 2 * 0.68;
     return List<Offset>.generate(count, (int i) {
       final double angle = -pi / 2 + (2 * pi * i) / count;
       return center + Offset(cos(angle) * radius, sin(angle) * radius);
@@ -33,7 +34,8 @@ class _LetterWheelState extends ConsumerState<LetterWheel> {
 
   int? _hitTest(Offset local, Size size, int count) {
     final List<Offset> centers = _centers(size, count);
-    final double hitRadius = size.shortestSide / 2 * 0.22;
+    // مساحة لمس أكبر من الحرف المرسوم لتسهيل السحب بالإصبع.
+    final double hitRadius = size.shortestSide / 2 * 0.28;
     for (int i = 0; i < centers.length; i++) {
       if ((centers[i] - local).distance <= hitRadius) return i;
     }
@@ -89,7 +91,7 @@ class _LetterWheelState extends ConsumerState<LetterWheel> {
         final Size size = Size(constraints.maxWidth, constraints.maxHeight);
         final List<Offset> centers =
             _centers(size, state.shuffledLetters.length);
-        final double nodeRadius = size.shortestSide / 2 * 0.17;
+        final double nodeRadius = size.shortestSide / 2 * 0.215;
 
         return GestureDetector(
           behavior: HitTestBehavior.opaque,

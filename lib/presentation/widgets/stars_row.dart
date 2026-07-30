@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/theme/app_colors.dart';
+import '../../core/utils/color_compat.dart';
 
 /// صف نجوم (0 إلى 3).
 class StarsRow extends StatelessWidget {

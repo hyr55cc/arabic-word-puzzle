@@ -1,10 +1,10 @@
 name: arabic_word_puzzle
-description: "لعبة الحروف — لعبة كلمات عربية: اربط الحروف واكتشف الكلمات."
+description: "لعبة حروف بسمة — لعبة كلمات عربية: اربط الحروف واكتشف الكلمات."
 publish_to: "none"
 version: 1.0.0+1
 
 environment:
-  sdk: ">=3.6.0 <4.0.0"
+  sdk: ">=3.5.0 <4.0.0"
 
 dependencies:
   flutter:
